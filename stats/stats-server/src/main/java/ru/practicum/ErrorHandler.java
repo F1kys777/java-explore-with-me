@@ -29,7 +29,7 @@ public class ErrorHandler {
                 .map(mess -> mess.getField() + ": " + mess.getDefaultMessage())
                 .collect(Collectors.joining("; "));
         log.warn("Ошибка валидации: {}", e.getMessage());
-        return new ErrorResponse(e.getMessage());
+        return new ErrorResponse(message);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
