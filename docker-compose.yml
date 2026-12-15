@@ -24,24 +24,3 @@ services:
     depends_on:
       stats-db:
         condition: service_healthy
-
-  ewm-db:
-    image: postgres:16.1
-    environment:
-      POSTGRES_DB: ewm
-      POSTGRES_USER: ewm
-      POSTGRES_PASSWORD: ewm
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ewm -d ewm"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
-  ewm-service:
-    image: eclipse-temurin:21-jre
-    command: ["sh", "-c", "sleep infinity"]
-    ports:
-      - "8080:8080"
-    depends_on:
-      ewm-db:
-        condition: service_healthy

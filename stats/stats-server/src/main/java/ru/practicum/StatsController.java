@@ -34,7 +34,7 @@ public class StatsController {
             @RequestParam(value = "uris", required = false) List<String> uris,
 
             @RequestParam(value = "unique", defaultValue = "false") boolean unique) {
-
+        log.info("StatsController: method getStats, start - {}, end - {}, uris - {}, unique - {}", start,end,uris,unique);
         return statService.getStats(start, end, uris, unique);
     }
 }
