@@ -43,4 +43,16 @@ public class Validator {
             throw new ConflictException(message);
         }
     }
+
+    public void validateEventDateForPublish(LocalDateTime eventDate, String message) {
+        if (eventDate != null && eventDate.isBefore(LocalDateTime.now().plusHours(1))) {
+            throw new ConflictException(message);
+        }
+    }
+
+    public void validateEventDateNotInPast(LocalDateTime eventDate) {
+        if (eventDate != null && eventDate.isBefore(LocalDateTime.now())) {
+            throw new BadRequestException("Дата события не может быть в прошлом");
+        }
+    }
 }

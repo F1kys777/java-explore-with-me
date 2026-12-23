@@ -9,6 +9,7 @@ import ru.practicum.request.model.RequestStatus;
 import ru.practicum.user.model.User;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Component
@@ -38,7 +39,7 @@ public class RequestMapper {
         Request request = new Request();
         request.setEvent(event);
         request.setRequester(requester);
-        request.setCreated(LocalDateTime.now());
+        request.setCreated(LocalDateTime.now().truncatedTo(ChronoUnit.MILLIS));
         request.setStatus(RequestStatus.PENDING);
         return request;
     }

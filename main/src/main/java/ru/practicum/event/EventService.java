@@ -231,8 +231,10 @@ public class EventService {
             LocalDateTime resultingEventDate = request.getEventDate() == null
                     ? event.getEventDate()
                     : request.getEventDate();
-            validator.validateEventDateForUpdate(resultingEventDate, 1,
+            validator.validateEventDateForPublish(resultingEventDate,
                     "Начало события должно быть как минимум через 1 час после публикации.");
+        } else {
+            validator.validateEventDateNotInPast(request.getEventDate());
         }
 
         Category category = resolveCategory(request.getCategory());
