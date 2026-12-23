@@ -24,3 +24,32 @@ services:
     depends_on:
       stats-db:
         condition: service_healthy
+
+  main-db:
+    image: postgres:16.1
+    environment:
+      POSTGRES_DB: main
+      POSTGRES_USER: main
+      POSTGRES_PASSWORD: main
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U main -d main"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  main-service:
+    build:
+      context: .
+      dockerfile: main/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://main-db:5432/main
+      SPRING_DATASOURCE_USERNAME: main
+      SPRING_DATASOURCE_PASSWORD: main
+      STATS_SERVER_URL: http://stats-server:9090
+    depends_on:
+      main-db:
+        condition: service_healthy
+      stats-server:
+        condition: service_started
