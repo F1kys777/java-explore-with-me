@@ -40,7 +40,7 @@ public class Validator {
 
     public void validateEventDateForUpdate(LocalDateTime eventDate, int hours, String message) {
         if (eventDate != null && eventDate.isBefore(LocalDateTime.now().plusHours(hours))) {
-            throw new ConflictException(message);
+            throw new BadRequestException(message);
         }
     }
 
