@@ -11,13 +11,14 @@ import java.time.LocalDateTime;
 public class Hit {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
-    @Column(nullable = false)
+    @Column(name = "app",nullable = false)
     private String app;
-    @Column(nullable = false)
+    @Column(name = "uri",nullable = false)
     private String uri;
-    @Column(nullable = false)
+    @Column(name = "ip",nullable = false)
     private String ip;
-    @Column(nullable = false)
+    @Column(name = "timestamp",nullable = false)
     private LocalDateTime timestamp;
 }
