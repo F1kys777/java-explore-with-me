@@ -62,13 +62,12 @@ public class CompilationService {
         Compilation compilation = entityFinder.findOrThrow(compilationRepository, compilationId, Compilation.class);
         List<Event> compilationEvents = request.getEvents() == null ? null : loadEvents(request.getEvents());
         compilationMapper.update(request, compilation, compilationEvents);
-        Compilation savedCompilation = compilationRepository.save(compilation);
 
         List<Event> resultEvents = compilationEvents != null
                 ? compilationEvents
                 : eventRepository.findEventsByCompilationId(compilationId);
         log.info("Изменена подборка c id - {}", compilationId);
-        return compilationMapper.toDto(savedCompilation, eventService.toShortDtos(resultEvents));
+        return compilationMapper.toDto(compilation, eventService.toShortDtos(resultEvents));
     }
 
     @Transactional

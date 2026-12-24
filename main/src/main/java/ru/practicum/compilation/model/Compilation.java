@@ -13,8 +13,11 @@ import java.util.List;
 public class Compilation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
+    @Column(name = "title")
     private String title;
+    @Column(name = "pinned")
     private Boolean pinned = false;
     @ManyToMany
     @JoinTable(name = "compilation_events",

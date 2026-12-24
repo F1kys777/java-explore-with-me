@@ -61,7 +61,7 @@ public class CategoriesService {
             category.setName(request.getName());
         }
         log.info("Изменена категория с id - {}", categoryId);
-        return categoryMapper.toDto(categoriesRepository.save(category));
+        return categoryMapper.toDto(category);
     }
 
     @Transactional

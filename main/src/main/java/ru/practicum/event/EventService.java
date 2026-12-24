@@ -123,8 +123,7 @@ public class EventService {
 
         Category category = resolveCategory(request.getCategory());
         eventMapper.updateFromUser(request, event, category);
-        Event savedEvent = eventRepository.save(event);
-        EventFullDto result = toFullDto(savedEvent);
+        EventFullDto result = toFullDto(event);
         log.info("Событие с id - {} изменено пользователем с id - {}", eventId, userId);
         return result;
     }
@@ -239,9 +238,8 @@ public class EventService {
 
         Category category = resolveCategory(request.getCategory());
         eventMapper.updateFromAdmin(request, event, category);
-        Event savedEvent = eventRepository.save(event);
-        EventFullDto result = toFullDto(savedEvent);
-        log.info("Событие с id - {} изменено администратором, статус - {}", eventId, savedEvent.getState());
+        EventFullDto result = toFullDto(event);
+        log.info("Событие с id - {} изменено администратором, статус - {}", eventId, event.getState());
         return result;
     }
 

@@ -11,42 +11,42 @@ import java.util.List;
 import java.util.Optional;
 
 public interface EventRepository extends JpaRepository<Event, Long> {
-    String PUBLIC_WHERE = """
-FROM events e
-WHERE CAST(e.state AS text) = 'PUBLISHED'
-AND (CAST(:text AS text) IS NULL
-OR LOWER(e.annotation) LIKE '%' || LOWER(CAST(:text AS text)) || '%'
-OR LOWER(e.description) LIKE '%' || LOWER(CAST(:text AS text)) || '%')
-AND (CAST(:categories AS text) IS NULL
-OR e.category_id = ANY(CAST(string_to_array(CAST(:categories AS text), ',') AS bigint[])))
-AND (CAST(:paid AS boolean) IS NULL OR e.paid = CAST(:paid AS boolean))
-AND (CAST(:rangeStart AS timestamp) IS NULL
-OR e.event_date >= CAST(:rangeStart AS timestamp))
-AND (CAST(:rangeEnd AS timestamp) IS NULL
-OR e.event_date <= CAST(:rangeEnd AS timestamp))
-AND (CAST(:rangeStart AS timestamp) IS NOT NULL
-OR CAST(:rangeEnd AS timestamp) IS NOT NULL
-OR e.event_date > LOCALTIMESTAMP)
-AND (CAST(:onlyAvailable AS boolean) IS NOT TRUE
-OR e.participant_limit = 0
-OR (SELECT count(*) FROM requests r
-WHERE r.event_id = e.id
-AND CAST(r.status AS text) = 'CONFIRMED') < e.participant_limit)
-""";
+    public static final String PUBLIC_WHERE = """
+        FROM events e
+        WHERE CAST(e.state AS text) = 'PUBLISHED'
+        AND (CAST(:text AS text) IS NULL
+        OR LOWER(e.annotation) LIKE '%' || LOWER(CAST(:text AS text)) || '%'
+        OR LOWER(e.description) LIKE '%' || LOWER(CAST(:text AS text)) || '%')
+        AND (CAST(:categories AS text) IS NULL
+        OR e.category_id = ANY(CAST(string_to_array(CAST(:categories AS text), ',') AS bigint[])))
+        AND (CAST(:paid AS boolean) IS NULL OR e.paid = CAST(:paid AS boolean))
+        AND (CAST(:rangeStart AS timestamp) IS NULL
+        OR e.event_date >= CAST(:rangeStart AS timestamp))
+        AND (CAST(:rangeEnd AS timestamp) IS NULL
+        OR e.event_date <= CAST(:rangeEnd AS timestamp))
+        AND (CAST(:rangeStart AS timestamp) IS NOT NULL
+        OR CAST(:rangeEnd AS timestamp) IS NOT NULL
+        OR e.event_date > LOCALTIMESTAMP)
+        AND (CAST(:onlyAvailable AS boolean) IS NOT TRUE
+        OR e.participant_limit = 0
+        OR (SELECT count(*) FROM requests r
+        WHERE r.event_id = e.id
+        AND CAST(r.status AS text) = 'CONFIRMED') < e.participant_limit)
+        """;
 
-    String ADMIN_WHERE = """
-FROM events e
-WHERE (CAST(:users AS text) IS NULL
-OR e.initiator_id = ANY(CAST(string_to_array(CAST(:users AS text), ',') AS bigint[])))
-AND (CAST(:states AS text) IS NULL
-OR CAST(e.state AS text) = ANY(string_to_array(CAST(:states AS text), ',')))
-AND (CAST(:categories AS text) IS NULL
-OR e.category_id = ANY(CAST(string_to_array(CAST(:categories AS text), ',') AS bigint[])))
-AND (CAST(:rangeStart AS timestamp) IS NULL
-OR e.event_date >= CAST(:rangeStart AS timestamp))
-AND (CAST(:rangeEnd AS timestamp) IS NULL
-OR e.event_date <= CAST(:rangeEnd AS timestamp))
-""";
+    public static final String ADMIN_WHERE = """
+        FROM events e
+        WHERE (CAST(:users AS text) IS NULL
+        OR e.initiator_id = ANY(CAST(string_to_array(CAST(:users AS text), ',') AS bigint[])))
+        AND (CAST(:states AS text) IS NULL
+        OR CAST(e.state AS text) = ANY(string_to_array(CAST(:states AS text), ',')))
+        AND (CAST(:categories AS text) IS NULL
+        OR e.category_id = ANY(CAST(string_to_array(CAST(:categories AS text), ',') AS bigint[])))
+        AND (CAST(:rangeStart AS timestamp) IS NULL
+        OR e.event_date >= CAST(:rangeStart AS timestamp))
+        AND (CAST(:rangeEnd AS timestamp) IS NULL
+        OR e.event_date <= CAST(:rangeEnd AS timestamp))
+        """;
 
     Optional<Event> findByIdAndInitiatorId(Long id, Long initiatorId);
 

@@ -72,7 +72,7 @@ public class RequestService {
     public ParticipationRequestDto cancelRequest(Long userId, Long requestId) {
         Request request = entityFinder.findOrThrow(requestRepository.findByIdAndRequesterId(requestId, userId), Request.class, requestId);
         request.setStatus(RequestStatus.CANCELED);
-        ParticipationRequestDto canceledRequest = requestMapper.toDto(requestRepository.save(request));
+        ParticipationRequestDto canceledRequest = requestMapper.toDto(request);
         log.info("Отменена заявка с id - {}", requestId);
         return canceledRequest;
     }
